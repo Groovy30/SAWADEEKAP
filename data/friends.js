@@ -18,35 +18,35 @@ export const friends = [
     name: "Aubert",
     type: "guy",
     tileBg: "#E50914", // Navy Blue
-    hint: "Shared boys password",
+    hint: "sawadeekap",
   },
   {
     id: "brylle",
     name: "Brylle",
     type: "guy",
     tileBg: "#111111", // Red
-    hint: "Shared boys password",
+    hint: "sawadeekap",
   },
   {
     id: "gab",
     name: "Gab",
     type: "guy",
     tileBg: "#eb308d", // Pink
-    hint: "Shared boys password",
+    hint: "sawadeekap",
   },
   {
     id: "kevin",
     name: "Kevin",
     type: "guy",
     tileBg: "#ec8600", // Pink
-    hint: "Shared boys password",
+    hint: "sawadeekap",
   },
   {
     id: "ryan",
     name: "Ryan",
     type: "guy",
     tileBg: "#2563EB", // Green
-    hint: "Shared boys password",
+    hint: "sawadeekap",
   },
 ];
 
