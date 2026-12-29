@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import friends from "../data/friends";
+import LocketFeed from "../components/LocketFeed";
 
 function NetflixAvatar({ friend, size = "lg", showLockOverlay = false }) {
   const dims =
@@ -77,7 +78,7 @@ function LockIcon({ className = "w-4 h-4" }) {
 }
 
 export default function Home() {
-  const [screen, setScreen] = useState("profiles"); // "profiles" | "password" | "appreciation"
+  const [screen, setScreen] = useState("profiles"); // "profiles" | "password" | "appreciation" | "locket"
   const [selectedFriend, setSelectedFriend] = useState(null);
   const [unlockedContent, setUnlockedContent] = useState(null);
   const [password, setPassword] = useState("");
@@ -183,13 +184,23 @@ export default function Home() {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setManageMode((m) => !m)}
-            className="mt-14 sm:mt-16 px-7 py-2 border border-[#808080] text-[#808080] hover:border-white hover:text-white text-[13px] sm:text-[15px] tracking-[0.15em] uppercase transition-colors cursor-pointer"
-          >
-            {manageMode ? "Done" : "Manage Profiles"}
-          </button>
+          <div className="mt-14 sm:mt-16 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => setManageMode((m) => !m)}
+              className="px-7 py-2 border border-[#808080] text-[#808080] hover:border-white hover:text-white text-[13px] sm:text-[15px] tracking-[0.15em] uppercase transition-colors cursor-pointer"
+            >
+              {manageMode ? "Done" : "Manage Profiles"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setScreen("locket")}
+              className="px-7 py-2 border border-[#E50914] text-[#E50914] hover:bg-[#E50914] hover:text-white text-[13px] sm:text-[15px] tracking-[0.15em] uppercase transition-colors cursor-pointer"
+            >
+              Group Locket
+            </button>
+          </div>
         </section>
       </main>
     );
@@ -395,6 +406,11 @@ export default function Home() {
         </section>
       </main>
     );
+  }
+
+  // SCREEN 4: GROUP LOCKET FEED
+  if (screen === "locket") {
+    return <LocketFeed onBack={goBack} />;
   }
 
   return null;
